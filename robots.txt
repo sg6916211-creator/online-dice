@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://online-dice.app/sitemap.xml
