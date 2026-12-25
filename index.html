@@ -47,7 +47,44 @@
 		<link rel="apple-touch-icon" sizes="180x180" href="https://www.online-dice.com/apple-touch-icon.png">
 		<link rel="icon" type="image/png" sizes="32x32" href="https://www.online-dice.com/favicon-32x32.png">
 		<link rel="icon" type="image/png" sizes="16x16" href="https://www.online-dice.com/favicon-16x16.png">
-		<link rel='mask-icon' href='https://www.online-dice.com/safari-pinned-tab.svg' color='#0088ff'><meta name='msapplication-TileColor' content='#33aaff'><meta name='theme-color' content='#33aaff'>	</head>
+		<link rel='mask-icon' href='https://www.online-dice.com/safari-pinned-tab.svg' color='#0088ff'><meta name='msapplication-TileColor' content='#33aaff'><meta name='theme-color' content='#33aaff'>	<style id="x-theme-bg">
+:root { --page:#74bcf5; --page-light:#f2faff; --page-edge:#68b8f6; }
+body { background-color: var(--page);
+  background-image: url("images/blue-board-game-tile.png"), url("images/blue-board-game-light.png"), radial-gradient(var(--page-light), var(--page-edge) 78%);
+  background-size: 500px 500px, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+  background-position: center; }
+body[data-theme=blue]{--page:#08f;--page-light:#f1f9ff;--page-edge:#08f}
+body[data-theme=sab-blue]{--page:#08f;--page-light:#d2ebfe;--page-edge:#08f}
+body[data-theme=green]{--page:green;--page-light:#fff;--page-edge:green}
+body[data-theme=sab-green]{--page:#1c8e46;--page-light:#b9e7c8;--page-edge:#1c8e46}
+body[data-theme=red]{--page:firebrick;--page-light:#fff;--page-edge:firebrick}
+body[data-theme=sab-red]{--page:#8e1822;--page-light:#ffc3bd;--page-edge:#8e1822}
+body[data-theme=pink]{--page:violet;--page-light:#fff;--page-edge:violet}
+body[data-theme=bw]{--page:#111;--page-light:#474747;--page-edge:#111}
+body[data-theme=sab-black]{--page:#111;--page-light:#25283a;--page-edge:#111}
+body[data-theme=sab-heaven]{--page:goldenrod;--page-light:#fff;--page-edge:goldenrod}
+body[data-theme=sab-hell]{--page:#761c16;--page-light:#fca36a;--page-edge:#761c16}
+body[data-theme=sab-underwater]{--page:#08f;--page-light:#a2edf2;--page-edge:#08f}
+body[data-theme=sab-christmas]{--page:firebrick;--page-light:#d7f4d8;--page-edge:firebrick}
+body[data-theme=bronze]{--page:#a56c43;--page-light:#fff;--page-edge:#a56c43}
+body[data-theme=silver]{--page:#999;--page-light:#fff;--page-edge:#999}
+body[data-theme=gold]{--page:darkgoldenrod;--page-light:#fff;--page-edge:darkgoldenrod}
+body[data-theme=sab-green]{--scene:url("images/sab-green-landscape.webp")}
+body[data-theme=sab-blue]{--scene:url("images/sab-blue-landscape.webp")}
+body[data-theme=sab-red]{--scene:url("images/sab-red-landscape.webp")}
+body[data-theme=sab-black]{--scene:url("images/sab-black-landscape.webp")}
+body[data-theme=sab-heaven]{--scene:url("images/heaven-landscape.webp")}
+body[data-theme=sab-hell]{--scene:url("images/hell-landscape.webp")}
+body[data-theme=sab-underwater]{--scene:url("images/underwater-landscape.webp")}
+body[data-theme=sab-christmas]{--scene:url("images/christmas-landscape.webp")}
+body:is([data-theme=sab-green],[data-theme=sab-blue],[data-theme=sab-red],[data-theme=sab-black],[data-theme=sab-heaven],[data-theme=sab-hell],[data-theme=sab-underwater],[data-theme=sab-christmas]) {
+  background: var(--page) var(--scene) center / cover no-repeat fixed; }
+body:is([data-theme=sab-green],[data-theme=sab-blue],[data-theme=sab-red],[data-theme=sab-black],[data-theme=sab-heaven],[data-theme=sab-hell],[data-theme=sab-underwater],[data-theme=sab-christmas]) .loader {
+  background: var(--page) var(--scene) center / cover no-repeat fixed; }
+</style>
+</head>
 	<body>
 		<div class="loader">
 			<div class="loader-wrapper">
@@ -831,10 +868,8 @@
 
 		function applyTheme(theme) {
 			var t = THEME_STYLES[theme] || THEME_STYLES["sab-blue"];
-			var img = "images/theme-" + theme + ".png";
-			var css = "body{background:" + t.a + " url('" + img + "') no-repeat fixed center / cover !important;}" +
-				"#content{background-image:none !important;}" +
-				".loader{background:" + t.a + " url('" + img + "') no-repeat fixed center / cover !important;}" +
+			document.body.setAttribute("data-theme", theme);
+			var css = "#content{background-image:none !important;}" +
 				"#footer{background:" + t.d + " !important;}" +
 				".filled{background:" + t.a + " !important;}" +
 				"#dice-roll-box{background:" + t.a + " !important;}" +
